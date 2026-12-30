@@ -1,0 +1,105 @@
+{
+  "lambdaFunctions": {
+    "mainApiHandler": {
+      "functionName": "agromart-api-handler",
+      "runtime": "python3.9",
+      "handler": "lambda_function.lambda_handler",
+      "environment": {
+        "S3_BUCKET_ARN": "arn:aws:s3:::your-agromart-bucket",
+        "PRODUCTS_TABLE": "agromart-products",
+        "ORDERS_TABLE": "agromart-orders",
+        "INVENTORY_TABLE": "agromart-inventory",
+        "USERS_TABLE": "agromart-users"
+      }
+    },
+    "orderValidation": {
+      "functionName": "agromart-order-validation",
+      "runtime": "python3.9",
+      "handler": "lambda_function.order_validation_handler"
+    },
+    "paymentProcessing": {
+      "functionName": "agromart-payment-processing",
+      "runtime": "python3.9",
+      "handler": "lambda_function.payment_processing_handler"
+    },
+    "inventoryUpdate": {
+      "functionName": "agromart-inventory-update",
+      "runtime": "python3.9",
+      "handler": "lambda_function.inventory_update_handler"
+    },
+    "notification": {
+      "functionName": "agromart-notification",
+      "runtime": "python3.9",
+      "handler": "lambda_function.notification_handler"
+    }
+  },
+  "dynamoDbTables": [
+    {
+      "tableName": "agromart-products",
+      "keySchema": [
+        {
+          "attributeName": "id",
+          "keyType": "HASH"
+        }
+      ],
+      "attributeDefinitions": [
+        {
+          "attributeName": "id",
+          "attributeType": "S"
+        }
+      ]
+    },
+    {
+      "tableName": "agromart-orders",
+      "keySchema": [
+        {
+          "attributeName": "orderId",
+          "keyType": "HASH"
+        }
+      ],
+      "attributeDefinitions": [
+        {
+          "attributeName": "orderId",
+          "attributeType": "S"
+        }
+      ]
+    },
+    {
+      "tableName": "agromart-inventory",
+      "keySchema": [
+        {
+          "attributeName": "productId",
+          "keyType": "HASH"
+        }
+      ],
+      "attributeDefinitions": [
+        {
+          "attributeName": "productId",
+          "attributeType": "S"
+        }
+      ]
+    },
+    {
+      "tableName": "agromart-users",
+      "keySchema": [
+        {
+          "attributeName": "userId",
+          "keyType": "HASH"
+        }
+      ],
+      "attributeDefinitions": [
+        {
+          "attributeName": "userId",
+          "attributeType": "S"
+        }
+      ]
+    }
+  ],
+  "s3Bucket": {
+    "bucketName": "your-agromart-bucket",
+    "arn": "arn:aws:s3:::your-agromart-bucket"
+  },
+  "eventBridge": {
+    "eventBusName": "agromart-event-bus"
+  }
+}
